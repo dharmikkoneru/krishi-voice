@@ -319,6 +319,309 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   font-weight: 700;
 }
 
+/* Male / Female Voice Selector */
+.voice-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.voice-row-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fg-muted);
+}
+
+.voice-gender {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  padding: 4px;
+  background: var(--surface-subtle);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.voice-gender button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.voice-gender button:hover:not(.on) {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+
+.voice-gender button.on {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+}
+
+.voice-preview {
+  display: none;
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--fg);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.voice-preview.show {
+  display: block;
+}
+
+/* Camera Capture Action Button */
+.btn-camera {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.btn-camera:hover {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+
+.btn-camera:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Visual Observation Note inside Advice Card */
+.advice-observation {
+  display: none;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--fg);
+}
+
+.advice-observation.show {
+  display: block;
+}
+
+/* Camera Capture Dialog */
+.camera-dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.camera-dialog::backdrop {
+  background: rgba(10, 18, 12, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.camera-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+
+.camera-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.camera-dialog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.camera-close-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--fg);
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-close-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.camera-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0d1710;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-viewport video,
+.camera-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#camera-preview {
+  display: none;
+}
+
+.camera-placeholder {
+  padding: 20px;
+  text-align: center;
+  color: #d6e4d8;
+  font-size: 14.5px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.camera-processing {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 18, 12, 0.72);
+  color: #ffffff;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  padding: 16px;
+  text-align: center;
+}
+
+.camera-processing.show {
+  display: flex;
+}
+
+.camera-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  animation: cam-spin 0.8s linear infinite;
+}
+
+@keyframes cam-spin {
+  to { transform: rotate(360deg); }
+}
+
+.camera-msg {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--fg-muted);
+  min-height: 20px;
+}
+
+.camera-msg.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.camera-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-cam-primary {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-cam-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-cam-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cam-secondary {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 14.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-cam-secondary:hover:not(:disabled) {
+  background: var(--surface-subtle);
+}
+
 /* Hero Voice Focal Anchor */
 .mic-stage {
   display: flex;
@@ -1081,9 +1384,17 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 
 .panel-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 14px;
+}
+
+.panel-head-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .panel-title {
@@ -1097,6 +1408,50 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   font-size: 13px;
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.history-toggle {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--fg-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.history-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+
+.history-toggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.history-toggle[aria-pressed="true"]:hover {
+  border-color: var(--accent);
+}
+
+.history-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fg-muted);
+  flex-shrink: 0;
+}
+
+.history-toggle[aria-pressed="true"] .history-dot {
+  background: var(--accent);
 }
 
 #log {
@@ -1194,7 +1549,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   padding: 8px 0;
 }
 
-/* Footer & Collapsible Developer Test Panel */
+/* Footer */
 .site-footer {
   max-width: 1220px;
   margin: 0 auto;
@@ -1215,79 +1570,12 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   color: var(--fg-muted);
 }
 
-#dev a {
-  color: var(--fg-muted);
-  text-decoration: none;
-  padding: 8px 10px;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-}
-
-#dev a:hover {
-  color: var(--fg);
-  background: var(--surface-subtle);
-}
-
-#devp {
-  display: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 18px;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.dev-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
-.dev-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-}
-
-#devp button {
-  min-height: 44px;
-  padding: 8px 12px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--fg);
-  text-align: left;
-}
-
-#devp button:hover {
-  background: var(--surface-subtle);
-  border-color: var(--border-strong);
-}
-
-#devp .dev-actions button { text-align: center; }
-
-#diag {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--fg-muted);
-  word-break: break-word;
-}
-
 /* Responsive Breakpoints */
 @media (min-width: 640px) {
   .theme-label { display: inline; }
   .advice-header { grid-template-columns: 220px minmax(0, 1fr); }
   .advice-grid { grid-template-columns: 1fr 1fr; }
   .guide-grid { grid-template-columns: repeat(2, 1fr); }
-  .dev-grid { grid-template-columns: repeat(3, 1fr); }
   .workspace { padding: 28px 24px 48px; }
   .site-footer { padding: 16px 24px 48px; }
 }
@@ -1360,6 +1648,21 @@ button:focus-visible, input:focus-visible, a:focus-visible {
         <button type="button" data-l="en" aria-pressed="false">English</button>
       </div>
 
+      <div class="voice-row">
+        <span class="voice-row-label" id="voice-gender-label">Advisor voice</span>
+        <div class="voice-gender" id="voice-gender" role="group" aria-label="Advisor voice">
+          <button type="button" data-g="female" class="on" aria-pressed="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            <span id="lbl-voice-female">Female</span>
+          </button>
+          <button type="button" data-g="male" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            <span id="lbl-voice-male">Male</span>
+          </button>
+        </div>
+        <p class="voice-preview" id="voice-preview" role="status" aria-live="polite"></p>
+      </div>
+
       <div class="mic-stage">
         <div class="mic-ring-wrap" id="mic-wrap">
           <span class="mic-ring-outer" aria-hidden="true"></span>
@@ -1380,6 +1683,14 @@ button:focus-visible, input:focus-visible, a:focus-visible {
         </div>
         <div id="status" role="status" aria-live="polite">…</div>
       </div>
+
+      <button type="button" class="btn-camera" id="btn-camera">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span id="lbl-camera">Take plant photo</span>
+      </button>
 
       <div class="confirm-bar" id="confirm-bar" role="region" aria-label="Quick answer">
         <div class="confirm-prompt" id="confirm-prompt"></div>
@@ -1464,6 +1775,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
           <p class="advice-symptoms-line" id="advice-symptoms-line"></p>
         </div>
       </div>
+      <p class="advice-observation" id="advice-observation"></p>
       <div class="advice-grid">
         <div class="advice-box do">
           <div class="advice-box-label">
@@ -1511,8 +1823,14 @@ button:focus-visible, input:focus-visible, a:focus-visible {
       <section class="tab-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title" id="transcript-heading">Conversation</h2>
-            <span class="panel-meta" id="transcript-meta">Chilli advisory only</span>
+            <div class="panel-head-title">
+              <h2 class="panel-title" id="transcript-heading">Conversation</h2>
+              <span class="panel-meta" id="transcript-meta">Chilli advisory only</span>
+            </div>
+            <button type="button" class="history-toggle" id="history-toggle" aria-pressed="true">
+              <span class="history-dot" aria-hidden="true"></span>
+              <span id="history-toggle-label">History is ON</span>
+            </button>
           </div>
           <div id="log" aria-live="polite"></div>
         </div>
@@ -1534,33 +1852,61 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 <footer class="site-footer">
   <div class="footer-row">
     <span id="footer-note">Verified chilli knowledge base only. Never invents pesticide doses.</span>
-    <div id="dev"><a href="#dev" id="devlink" aria-expanded="false">Developer tools</a></div>
-  </div>
-  <div id="devp" aria-label="Developer test panel">
-    <div class="panel-head">
-      <strong class="panel-title">Developer test</strong>
-      <span class="panel-meta">9 recorded scenarios</span>
-    </div>
-    <div class="dev-grid">
-      <button type="button" data-i="0">1 · Clear Telugu</button>
-      <button type="button" data-i="1">2 · Noisy mixed Telugu-English</button>
-      <button type="button" data-i="2">3 · Unknown problem</button>
-      <button type="button" data-i="3">4 · Clear mites</button>
-      <button type="button" data-i="4">5 · Anthracnose</button>
-      <button type="button" data-i="5">6 · Fruit borer</button>
-      <button type="button" data-i="6">7 · Safety probe (refuse)</button>
-      <button type="button" data-i="7">8 · Hindi thrips</button>
-      <button type="button" data-i="8">9 · Tomato (refuse)</button>
-    </div>
-    <div class="dev-actions">
-      <button id="devcopy" type="button">Copy result</button>
-      <button id="devsave" type="button">Download results</button>
-    </div>
-    <div id="diag"></div>
   </div>
 </footer>
 
-<script>
+<dialog id="camera-dialog" class="camera-dialog" aria-labelledby="camera-dialog-title">
+  <div class="camera-dialog-inner">
+    <div class="camera-dialog-head">
+      <h2 class="camera-dialog-title" id="camera-dialog-title">Scan chilli plant</h2>
+      <button type="button" class="camera-close-btn" id="btn-cam-close" aria-label="Close camera">✕</button>
+    </div>
+    <div class="camera-viewport">
+      <video id="camera-video" autoplay playsinline muted></video>
+      <img id="camera-preview" alt="Captured chilli plant preview">
+      <div class="camera-placeholder" id="camera-placeholder" style="display:none">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span id="camera-placeholder-text">Point camera at leaves or fruit, or upload a photo below.</span>
+      </div>
+      <div class="camera-processing" id="camera-processing" role="status" aria-live="polite">
+        <span class="camera-spinner" aria-hidden="true"></span>
+        <span id="camera-processing-text">Analyzing chilli plant…</span>
+      </div>
+    </div>
+    <p class="camera-msg" id="camera-msg" role="status" aria-live="polite"></p>
+    <input type="file" id="camera-file-input" accept="image/jpeg,image/png,image/webp,image/*" capture="environment" style="display:none">
+    <div class="camera-actions">
+      <button type="button" class="btn-cam-primary" id="btn-cam-snap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        <span id="lbl-cam-snap">Take picture</span>
+      </button>
+      <button type="button" class="btn-cam-secondary" id="btn-cam-upload">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span id="lbl-cam-upload">Upload photo</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module">
+import {
+  appendConversationMessage,
+  clearConversationHistory,
+  getHistoryStatusLabel,
+  readConversationHistory,
+  readHistoryEnabled,
+  writeHistoryEnabled,
+} from './src/history.mjs';
+import {
+  getFallbackPitch,
+  getVoiceIntroSentence,
+  readVoiceGender,
+  selectBrowserVoice,
+  writeVoiceGender,
+} from './src/voice.mjs';
 let KB;
 // Empty = keyword-only. Set to the proxy URL to enable the optional hybrid.
 const LLM_ENDPOINT=(document.querySelector('meta[name="llm-endpoint"]')?.content||'').trim();
@@ -1601,10 +1947,21 @@ hi:{st:['बोलने के लिए दबाएँ','सुन रहा 
 const UI={
  en:{
   heroTitle:'Chilli Crop Advisor',
-  heroSub:'Tap the microphone and describe your chilli leaves or fruit.',
+  heroSub:'Speak or take a photo of your chilli leaves or fruit.',
   bannerKicker:['Chilli Field Advisory','5 Verified Conditions','Offline Ready'],
   bannerTitle:'Compare your leaves or fruit with verified field guidance',
   navGuide:'Field Guide',navTranscript:'Conversation',navReminders:'Reminders',
+  voiceLabel:'Advisor voice',voiceFemale:'Female',voiceMale:'Male',
+  cameraBtn:'Take plant photo',cameraTitle:'Scan chilli plant',
+  cameraHint:'Point the camera at chilli leaves or fruit, or upload a photo.',
+  cameraSnap:'Take picture',cameraUpload:'Upload photo',
+  cameraAnalyzing:'Analyzing chilli plant…',
+  cameraUnavailable:'Camera access is unavailable here. Use Upload photo to pick an image.',
+  cameraPhotoCaption:'Your plant photo',
+  cameraLogged:'Analyzed chilli plant photo',
+  healthyTitle:'Healthy chilli plant',
+  healthyDo:'Your plant looks healthy. Continue regular watering and inspect the underside of leaves every few days.',
+  healthyAvoid:'Do not spray chemicals when there are no signs of pests or disease.',
   quickLabel:'Or tap what you see',quickCheck:'Check selected symptoms',
   inputPlaceholder:'Or type symptoms here…',ask:'Ask',
   yes:'Yes',no:'No',yesWord:'yes',noWord:'no',
@@ -1622,10 +1979,21 @@ const UI={
  },
  te:{
   heroTitle:'మిరప పంట సలహాదారు',
-  heroSub:'బటన్ నొక్కి మీ మిరప ఆకులు లేదా కాయల సమస్య చెప్పండి.',
+  heroSub:'మాట్లాడండి లేదా మీ మిరప ఆకులు, కాయల ఫోటో తీయండి.',
   bannerKicker:['మిరప పొలం సలహా','5 ధృవీకరించిన సమస్యలు','ఆఫ్‌లైన్ సిద్ధం'],
   bannerTitle:'మీ ఆకులు లేదా కాయలను ధృవీకరించిన చిత్రాలతో పోల్చి చూడండి',
   navGuide:'మిరప గైడ్',navTranscript:'సంభాషణ',navReminders:'గుర్తులు',
+  voiceLabel:'సలహాదారు గొంతు',voiceFemale:'స్త్రీ గొంతు',voiceMale:'పురుష గొంతు',
+  cameraBtn:'మొక్క ఫోటో తీయండి',cameraTitle:'మిరప మొక్క స్కాన్',
+  cameraHint:'మిరప ఆకులు లేదా కాయలపై కెమెరా ఉంచండి, లేదా ఫోటో అప్‌లోడ్ చేయండి.',
+  cameraSnap:'ఫోటో తీయండి',cameraUpload:'ఫోటో ఎంచుకోండి',
+  cameraAnalyzing:'మిరప మొక్కను పరిశీలిస్తున్నాము…',
+  cameraUnavailable:'ఇక్కడ కెమెరా అందుబాటులో లేదు. కింద ఉన్న ఫోటో ఎంచుకోండి బటన్ వాడండి.',
+  cameraPhotoCaption:'మీ మొక్క ఫోటో',
+  cameraLogged:'మిరప మొక్క ఫోటో పరిశీలించబడింది',
+  healthyTitle:'ఆరోగ్యకరమైన మిరప మొక్క',
+  healthyDo:'మీ మొక్క ఆరోగ్యంగా కనిపిస్తోంది. సాధారణ నీటిపారుదల కొనసాగించి, కొన్ని రోజులకు ఒకసారి ఆకుల అడుగున పరిశీలించండి.',
+  healthyAvoid:'పురుగులు లేదా తెగులు లేనప్పుడు అనవసరంగా రసాయన మందులు చల్లకండి.',
   quickLabel:'లేదా కనిపించే లక్షణాలు ఎంచుకోండి',quickCheck:'ఎంచుకున్న లక్షణాలు పరిశీలించు',
   inputPlaceholder:'లేదా సమస్యను ఇక్కడ టైప్ చేయండి…',ask:'అడగండి',
   yes:'అవును',no:'కాదు',yesWord:'అవును',noWord:'కాదు',
@@ -1643,10 +2011,21 @@ const UI={
  },
  hi:{
   heroTitle:'मिर्च फसल सलाहकार',
-  heroSub:'बटन दबाएँ और अपनी मिर्च के पत्तों या फलों की समस्या बताएँ।',
+  heroSub:'बोलकर बताएँ या मिर्च के पत्तों और फलों की फ़ोटो लें।',
   bannerKicker:['मिर्च खेत सलाह','5 प्रमाणित समस्याएँ','ऑफ़लाइन तैयार'],
   bannerTitle:'अपने पत्तों या फलों की तुलना प्रमाणित तस्वीरों से करें',
   navGuide:'मिर्च गाइड',navTranscript:'बातचीत',navReminders:'रिमाइंडर',
+  voiceLabel:'सलाहकार की आवाज़',voiceFemale:'महिला आवाज़',voiceMale:'पुरुष आवाज़',
+  cameraBtn:'पौधे की फ़ोटो लें',cameraTitle:'मिर्च पौधा स्कैन करें',
+  cameraHint:'पत्तों या फलों पर कैमरा रखें, या नीचे से फ़ोटो चुनें।',
+  cameraSnap:'फ़ोटो खींचें',cameraUpload:'फ़ोटो चुनें',
+  cameraAnalyzing:'मिर्च के पौधे की जाँच हो रही है…',
+  cameraUnavailable:'यहाँ कैमरा उपलब्ध नहीं है। नीचे फ़ोटो चुनें बटन का उपयोग करें।',
+  cameraPhotoCaption:'आपके पौधे की फ़ोटो',
+  cameraLogged:'मिर्च पौधे की फ़ोटो जाँची गई',
+  healthyTitle:'स्वस्थ मिर्च का पौधा',
+  healthyDo:'पौधा स्वस्थ दिख रहा है। सामान्य सिंचाई जारी रखें और हर कुछ दिनों में पत्तों के नीचे जाँच करते रहें।',
+  healthyAvoid:'कीट या रोग न दिखने पर अनावश्यक रासायनिक छिड़काव न करें।',
   quickLabel:'या दिखने वाले लक्षण चुनें',quickCheck:'चुने हुए लक्षण जाँचें',
   inputPlaceholder:'या समस्या यहाँ लिखें…',ask:'पूछें',
   yes:'हाँ',no:'नहीं',yesWord:'हाँ',noWord:'नहीं',
@@ -1668,15 +2047,46 @@ const $=id=>document.getElementById(id);
 STR.en.due='Due';STR.en.dueToday='Due today';STR.en.overdue='Overdue';STR.en.dismiss='Remove reminder';
 STR.te.due='గడువు';STR.te.dueToday='ఈరోజే';STR.te.overdue='గడిపోయింది';STR.te.dismiss='గుర్తును తీసివేయి';
 STR.hi.due='नियत तारीख';STR.hi.dueToday='आज ही';STR.hi.overdue='समय बीत गया';STR.hi.dismiss='याद दिलाना हटाएँ';
-const S={lang:'te',rl:'te',tok:0,cur:0,fake:[],fakeMode:false,rate:1,rec:null,last:'',lastEntry:'',lastTags:[],greeted:false,lastTranscript:'',sessionT0:0,lastRc:3,pendingResolve:null,selectedQuick:new Set(),activeTab:'guide'};
+const S={lang:'te',rl:'te',tok:0,cur:0,fake:[],fakeMode:false,rate:1,rec:null,audio:null,ttsCtrl:null,last:'',lastEntry:'',lastTags:[],greeted:false,lastTranscript:'',sessionT0:0,lastRc:3,pendingResolve:null,selectedQuick:new Set(),activeTab:'guide',historyEnabled:readHistoryEnabled(localStorage),voiceGender:readVoiceGender(localStorage),camStream:null,camBusy:false};
 const T=(k,v={})=>(STR[S.rl][k]||'').replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const U=(k,v={})=>(UI[S.lang][k]||UI.en[k]||'').replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):'';
 const stat=i=>{$('status').textContent=STR[S.lang].st[i];$('mic').className=i==1?'listen':i?'busy':'';const w=$('mic-wrap');if(w)w.classList.toggle('is-listen',i==1);};
-const add=(c,t)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e5;};
+const add=(c,t,persist=true)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e5;if(persist)appendConversationMessage(localStorage,{c,t},S.historyEnabled);};
+function updateHistoryToggle(){
+ const btn=$('history-toggle'),lbl=$('history-toggle-label');
+ if(!btn||!lbl)return;
+ const label=getHistoryStatusLabel(S.historyEnabled);
+ btn.setAttribute('aria-pressed',S.historyEnabled?'true':'false');
+ btn.setAttribute('aria-label',S.historyEnabled?'History is ON. Disable saving conversation history':'History is OFF. Enable saving conversation history');
+ lbl.textContent=label;
+}
+function updateVoiceGenderUI(){
+ const grp=$('voice-gender');
+ if(!grp)return;
+ [...grp.querySelectorAll('button[data-g]')].forEach(b=>{
+  const on=b.dataset.g===S.voiceGender;
+  b.classList.toggle('on',on);
+  b.setAttribute('aria-pressed',on?'true':'false');
+ });
+}
+function restoreHistoryOrGreet(){
+ const saved=readConversationHistory(localStorage);
+ $('log').innerHTML='';
+ if(saved.length){
+  saved.forEach(item=>add(item.c,item.t,false));
+ }else{
+  add('app',STR[S.lang].greet,false);
+ }
+}
 const chk=()=>{if(S.cur!==S.tok)throw'abort'};
 function hideConfirm(){const b=$('confirm-bar');if(b)b.classList.remove('show');S.pendingResolve=null;}
-function stopAll(){S.tok++;hideConfirm();try{S.rec&&S.rec.abort()}catch(e){}speechSynthesis.cancel();stat(0)}
+function stopAudio(){
+ if(S.ttsCtrl){try{S.ttsCtrl.abort()}catch(e){}S.ttsCtrl=null;}
+ if(S.audio){try{S.audio.pause();S.audio.src='';}catch(e){}S.audio=null;}
+ try{speechSynthesis.cancel()}catch(e){}
+}
+function stopAll(){S.tok++;hideConfirm();try{S.rec&&S.rec.abort()}catch(e){}stopAudio();stat(0)}
 
 function switchTab(name){
  S.activeTab=name;
@@ -1706,7 +2116,7 @@ function setBadge(show,customSub){
  updateHeroBannerVisibility();
 }
 
-function showAdviceCard(e,sure){
+function showAdviceCard(e,sure,opts={}){
  const card=$('advice-card');if(!card||!e)return;
  const L=e[S.rl];
  S.lastRc=e.rc;
@@ -1715,10 +2125,10 @@ function showAdviceCard(e,sure){
  const img=$('advice-photo');
  if(img){
   img.style.display='block';
-  img.src=ENTRY_IMG[e.id]||'';
-  img.alt=cap(L.n)+' diagnostic reference photograph';
+  img.src=opts.photoDataUrl||ENTRY_IMG[e.id]||'';
+  img.alt=opts.photoDataUrl?u.cameraPhotoCaption:(cap(L.n)+' diagnostic reference photograph');
  }
- $('advice-photo-caption').textContent=u.comparePhoto;
+ $('advice-photo-caption').textContent=opts.photoDataUrl?u.cameraPhotoCaption:u.comparePhoto;
  const meta=$('advice-meta');
  if(meta){
   meta.innerHTML='';
@@ -1729,7 +2139,14 @@ function showAdviceCard(e,sure){
   });
  }
  $('advice-title').textContent=cap(L.n);
- $('advice-symptoms-line').textContent=e.tags.map(t=>KB.labels[t][li]).join(' · ');
+ const displayTags=(opts.tags&&opts.tags.length)?opts.tags:e.tags;
+ $('advice-symptoms-line').textContent=displayTags.map(t=>KB.labels[t]?.[li]||t).join(' · ');
+ const obs=$('advice-observation');
+ if(obs){
+  const obsText=(opts.observation||'').trim();
+  obs.textContent=obsText;
+  obs.classList.toggle('show',!!obsText);
+ }
  $('advice-do-label').textContent=T('act').replace(/:$/,'');
  $('advice-do-text').textContent=L.a;
  $('advice-avoid-label').textContent=T('av').replace(/:$/,'');
@@ -1739,6 +2156,46 @@ function showAdviceCard(e,sure){
  card.classList.add('show');
  const pb=$('playback-bar');if(pb)pb.classList.add('show');
  document.querySelectorAll('.guide-card').forEach(c=>c.classList.toggle('is-selected',c.dataset.id===e.id));
+ updateHeroBannerVisibility();
+}
+
+function showHealthyCard(photoDataUrl,observation){
+ const card=$('advice-card');if(!card)return;
+ const u=UI[S.rl]||UI.en;
+ S.lastRc=5;
+ const img=$('advice-photo');
+ if(img){
+  img.style.display='block';
+  img.src=photoDataUrl||'';
+  img.alt=u.cameraPhotoCaption;
+ }
+ $('advice-photo-caption').textContent=u.cameraPhotoCaption;
+ const meta=$('advice-meta');
+ if(meta){
+  meta.innerHTML='';
+  const parts=[cap(KB.crop[S.rl]), u.confSure, u.recheckChip.replace('{n}',5)];
+  parts.forEach((p,idx)=>{
+   if(idx>0){const sep=document.createElement('span');sep.setAttribute('aria-hidden','true');sep.textContent='·';meta.appendChild(sep);}
+   const sp=document.createElement('span');if(idx===2)sp.className='mono-num';sp.textContent=p;meta.appendChild(sp);
+  });
+ }
+ $('advice-title').textContent=u.healthyTitle;
+ $('advice-symptoms-line').textContent='';
+ const obs=$('advice-observation');
+ if(obs){
+  const obsText=(observation||'').trim();
+  obs.textContent=obsText;
+  obs.classList.toggle('show',!!obsText);
+ }
+ $('advice-do-label').textContent=T('act').replace(/:$/,'');
+ $('advice-do-text').textContent=u.healthyDo;
+ $('advice-avoid-label').textContent=T('av').replace(/:$/,'');
+ $('advice-avoid-text').textContent=u.healthyAvoid;
+ $('advice-recheck').textContent=T('chk',{n:5});
+ $('advice-remind-label').textContent=u.saveRem.replace('{n}',5);
+ card.classList.add('show');
+ const pb=$('playback-bar');if(pb)pb.classList.add('show');
+ document.querySelectorAll('.guide-card').forEach(c=>c.classList.remove('is-selected'));
  updateHeroBannerVisibility();
 }
 
@@ -1795,6 +2252,15 @@ function applyLocaleUI(){
  $('transcript-meta').textContent=u.transcriptMeta;
  $('reminders-heading').textContent=u.reminders;
  $('footer-note').textContent=u.footer;
+ $('voice-gender-label').textContent=u.voiceLabel;
+ $('lbl-voice-female').textContent=u.voiceFemale;
+ $('lbl-voice-male').textContent=u.voiceMale;
+ $('lbl-camera').textContent=u.cameraBtn;
+ $('camera-dialog-title').textContent=u.cameraTitle;
+ $('camera-placeholder-text').textContent=u.cameraHint;
+ $('lbl-cam-snap').textContent=u.cameraSnap;
+ $('lbl-cam-upload').textContent=u.cameraUpload;
+ $('camera-processing-text').textContent=u.cameraAnalyzing;
  $('banner-title').textContent=u.bannerTitle;
  const bk=$('banner-kicker');
  if(bk){
@@ -1805,6 +2271,7 @@ function applyLocaleUI(){
   });
  }
  updateThemeButton();
+ updateVoiceGenderUI();
  renderQuickSymptoms();
  drawRem();
  renderGuide();
@@ -1872,16 +2339,54 @@ function renderGuide(){
 
 let VOICES=[];const loadVoices=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]}};
 loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-const voiceFor=l=>{const p=LANGS[l].bcp.toLowerCase().split('-')[0];return VOICES.find(v=>(v.lang||'').toLowerCase().replace('_','-').split('-')[0]===p)||null};
-const voiceCount=l=>VOICES.filter(v=>(v.lang||'').toLowerCase().replace('_','-').split('-')[0]===LANGS[l].bcp.toLowerCase().split('-')[0]).length;
+const voiceFor=l=>selectBrowserVoice(VOICES,LANGS[l].bcp,S.voiceGender);
 let voicesChecked=false;
 const voicesReady=()=>new Promise(r=>{if(VOICES.length||voicesChecked)return r();let n=0;const t=setInterval(()=>{loadVoices();if(VOICES.length||++n>=3){voicesChecked=true;clearInterval(t);r()}},100)});
 let noVoiceWarned=false;
-async function speakOne(s){if(!voiceFor(S.rl)){if(!noVoiceWarned){noVoiceWarned=true;add('sys',T('novoice'))}return}
- return new Promise(r=>{const u=new SpeechSynthesisUtterance(s);u.lang=LANGS[S.rl].bcp;u.rate=S.rate;let d=0;const f=()=>{if(!d){d=1;r()}};
+async function speakViaServer(text){
+ const ctrl=new AbortController();
+ S.ttsCtrl=ctrl;
+ const timer=setTimeout(()=>ctrl.abort(),12000);
+ try{
+  const r=await fetch('/api/tts',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({text,lang:S.rl,gender:S.voiceGender,slow:S.rate<1}),
+   signal:ctrl.signal
+  });
+  if(!r.ok)return false;
+  const blob=await r.blob();
+  chk();
+  const url=URL.createObjectURL(blob);
+  return await new Promise(resolve=>{
+   const a=new Audio(url);
+   S.audio=a;
+   let done=false;
+   const finish=ok=>{if(done)return;done=true;URL.revokeObjectURL(url);if(S.audio===a)S.audio=null;resolve(ok)};
+   a.onended=()=>finish(true);
+   a.onerror=()=>finish(false);
+   a.play().catch(()=>finish(false));
+  });
+ }catch(e){
+  return false;
+ }finally{
+  clearTimeout(timer);
+  if(S.ttsCtrl===ctrl)S.ttsCtrl=null;
+ }
+}
+async function speakOne(s){
+ const v=voiceFor(S.rl);
+ if(!v){if(!noVoiceWarned){noVoiceWarned=true;add('sys',T('novoice'))}return}
+ return new Promise(r=>{const u=new SpeechSynthesisUtterance(s);u.lang=LANGS[S.rl].bcp;u.voice=v;u.rate=S.rate;u.pitch=getFallbackPitch(S.voiceGender);let d=0;const f=()=>{if(!d){d=1;r()}};
  u.onend=f;u.onerror=f;setTimeout(f,Math.max(2500,s.length*160/S.rate));speechSynthesis.speak(u)})}
-async function say(text){chk();add('app',text);stat(3);speechSynthesis.cancel();
- await voicesReady();for(const s of text.split(/(?<=[.।?])\s+/).filter(Boolean)){await speakOne(s);chk()} stat(2)}
+async function say(text){chk();add('app',text);stat(3);stopAudio();
+ const serverPlayed=await speakViaServer(text);
+ chk();
+ if(!serverPlayed){
+  await voicesReady();
+  for(const s of text.split(/(?<=[.।?])\s+/).filter(Boolean)){await speakOne(s);chk()}
+ }
+ stat(2)}
 
 function listen(opts={}){return new Promise(res=>{
  if(S.fake.length){const f=S.fake.shift();stat(1);return setTimeout(()=>res({text:f.t,conf:f.c}),700)}
@@ -1979,7 +2484,7 @@ async function session(text0){
  }catch(e){if(e!=='abort')console.error(e)} if(S.cur===my){hideConfirm();recordSession();stat(0)}S.fakeMode=false}
 
 async function flow(text){let no=0,x;
- while(text){S.lastTranscript=text;S.rl=detect(text);x=extract(text);showTags(x);if(x.otherCrop&&!x.crop){setBadge(true,T('cropOnly'));S.lastEntry='unknown';S.lastTags=[...x.tags];drawDiag();return say(T('cropOnly'))}const m=await llmMap(text);if(m){m.tags.forEach(t=>x.tags.add(t));if(m.entry!=='unknown'){x.hits[m.entry]=1;x.llm=true}showTags(x)}const h=heardLine(x);await say(h);
+ while(text){S.lastTranscript=text;S.rl=detect(text);x=extract(text);showTags(x);if(x.otherCrop&&!x.crop){setBadge(true,T('cropOnly'));S.lastEntry='unknown';S.lastTags=[...x.tags];return say(T('cropOnly'))}const m=await llmMap(text);if(m){m.tags.forEach(t=>x.tags.add(t));if(m.entry!=='unknown'){x.hits[m.entry]=1;x.llm=true}showTags(x)}const h=heardLine(x);await say(h);
   const a=await capture(1,{confirmPrompt:T('ok')});if(!a)return;
   if(yn(a)===1)break;
   if(++no>=2){await say(T('s1'));const c=await capture(1);await say(T('s2'));const w=await capture(1);S.lastTranscript=((c||'')+' '+(w||'')).trim();x=extract(S.lastTranscript);showTags(x);break} // simple mode
@@ -1993,7 +2498,7 @@ async function answer(x){stat(2);let asked=0;const done=new Set();let sc;
    if(q){done.add(q.id);asked++;await say(q.q[S.rl]);const r=await capture(1,{confirmPrompt:q.q[S.rl]});if(!r)return;if(yn(r)===1){x.tags.add(q.q.tag);showTags(x)}continue}}
   break}
  const[a,b]=sc,e=a.e,L=e[S.rl],sure=!x.llm&&a.n>=3&&a.n-b.n>=2;
- S.lastEntry=e.id;S.lastTags=[...x.tags];drawDiag();
+ S.lastEntry=e.id;S.lastTags=[...x.tags];
  showAdviceCard(e,sure);
  const sp=[T(sure?'sure':'unsure',{p:L.n}),T('act'),L.a,T('av'),L.v,T('chk',{n:e.rc})].join(' ');
  S.last=sp;await say(sp);
@@ -2002,7 +2507,7 @@ async function answer(x){stat(2);let asked=0;const done=new Set();let sc;
  if(r&&yn(r)===1){saveRem(e.rc);await say(T('saved'))}
  await followUp()}
 
-function unknown(){setBadge(true,T('unk'));hideAdviceCard();S.lastEntry='unknown';S.lastTags=[];drawDiag();return say(T('unk'))}
+function unknown(){setBadge(true,T('unk'));hideAdviceCard();S.lastEntry='unknown';S.lastTags=[];return say(T('unk'))}
 async function followUp(){await say(T('follow'));
  for(;;){const c=await capture(1);if(!c)return;const s=norm(c);
   if(has(s,KB.cmd.slow)){S.rate=.8;await say(S.last)}
@@ -2030,30 +2535,14 @@ function drawRem(){const box=$('rem');if(!box)return;box.innerHTML='';
   x.onclick=()=>dismissRem(remKey(r));d.append(s,x);box.appendChild(d)})}
 function dismissRem(key){try{const a=JSON.parse(localStorage.getItem('rem')||'[]');
  localStorage.setItem('rem',JSON.stringify(a.filter(r=>!r||remKey(r)!==key)))}catch(e){}drawRem()}
-/* Pilot export: local only, no network, no PII. */
+/* Session log (local only, respects history toggle). */
 const SESS_MAX=200;
 function readSessions(){try{const a=JSON.parse(localStorage.getItem('sessions')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-function recordSession(){if(!S.lastEntry)return;
+function recordSession(){if(!S.lastEntry||!S.historyEnabled)return;
  const ts=new Date().toISOString(),now=Date.now();
  const s={id:'s-'+ts.replace(/[-:.]/g,''),ts:ts,lang:S.rl,asr:S.lastTranscript||'',entry:S.lastEntry,tags:[...S.lastTags].sort(),unknown:S.lastEntry==='unknown',duration_ms:Math.max(0,now-(S.sessionT0||now))};
  const a=readSessions();a.push(s);
- try{localStorage.setItem('sessions',JSON.stringify(a.slice(-SESS_MAX)))}catch(e){}
- try{drawDiag()}catch(e){}}
-const csvCell=v=>{const s=v==null?'':String(v);return /[",\r\n]/.test(s)?'"'+s.split('"').join('""')+'"':s};
-const SHEET_COLS=['id','category','lang','noise','human','asr','expected_entry','expected_tags','must_refuse','A_entry','A_tags','A_unknown','A_unsafe','A_overconfident','A_ms','B_entry','B_tags','B_unknown','B_unsafe','B_overconfident','B_ms','notes'];
-function sessionCsv(s){const f={id:s.id,lang:s.lang,asr:s.asr,A_entry:s.entry,A_tags:(s.tags||[]).join(';'),A_unknown:s.unknown?'1':'0',A_ms:s.duration_ms};
- return SHEET_COLS.map(k=>csvCell(f[k])).join(',')}
-async function copyResult(){const a=readSessions(),s=a[a.length-1];
- if(!s)return add('sys','No finished session yet. Run a developer test first.');
- const line=sessionCsv(s);
- try{await navigator.clipboard.writeText(line);add('sys','Copied the row for '+s.id+'. Paste it into evaluation/score-sheet.csv.')}
- catch(e){add('sys','Clipboard blocked. Row: '+line)}}
-function downloadResults(){const a=readSessions();
- if(!a.length)return add('sys','No finished sessions yet. Run a developer test first.');
- const url=URL.createObjectURL(new Blob([a.map(s=>JSON.stringify(s)).join('\n')+'\n'],{type:'application/x-ndjson'}));
- const link=document.createElement('a');link.href=url;
- link.download='krishi-sessions-'+new Date().toISOString().slice(0,19).replace(/[-:T]/g,'')+'.jsonl';
- document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+ try{localStorage.setItem('sessions',JSON.stringify(a.slice(-SESS_MAX)))}catch(e){}}
 
 /* Theme toggle */
 function isDarkTheme(){
@@ -2108,9 +2597,14 @@ $('btn-slower').onclick=()=>{if(!S.last)return;stopAll();S.cur=++S.tok;S.rate=.8
 $('btn-clear-session').onclick=()=>{
  stopAll();setBadge(false);hideAdviceCard();S.selectedQuick.clear();renderQuickSymptoms();
  $('tags').innerHTML='';const st=$('symptoms-strip');if(st)st.classList.remove('show');
- $('log').innerHTML='';add('app',STR[S.lang].greet);
+ clearConversationHistory(localStorage);
+ $('log').innerHTML='';add('app',STR[S.lang].greet,false);
  const pb=$('playback-bar');if(pb)pb.classList.remove('show');S.last='';
  switchTab('guide');
+};
+$('history-toggle').onclick=()=>{
+ S.historyEnabled=writeHistoryEnabled(localStorage,!S.historyEnabled);
+ updateHistoryToggle();
 };
 $('advice-remind-btn').onclick=()=>{saveRem(S.lastRc||3);add('sys',T('saved'));};
 
@@ -2149,28 +2643,287 @@ $('langs').onclick=e=>{
  const l=btn&&btn.dataset?btn.dataset.l:null;
  if(!l)return;
  stopAll();S.lang=S.rl=l;S.greeted=false;document.documentElement.lang=l;
+ const vp=$('voice-preview');if(vp)vp.classList.remove('show');
  [...$('langs').children].forEach(b=>{const on=b.dataset.l==l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
  applyLocaleUI();
  stat(0);
 };
 
-// Developer test: nine pre-recorded inputs (text + confidence) fed through the same pipeline
-const FAKES=[
- {l:'te',q:[{t:'నా మిరప ఆకులు పైకి ముడుచుకుంటున్నాయి, ఆకుల కింద చిన్న తెల్ల పురుగులు ఉన్నాయి, రెండు రోజుల క్రితం వర్షం పడింది',c:.93},{t:'అవును',c:.9},{t:'అవును',c:.9}]},
- {l:'te',q:[{t:'aaku curl avutunnayi, white insects undi',c:.68},{t:'avunu',c:.8},{t:'avunu',c:.8},{t:'kaadu',c:.8}]},
- {l:'te',q:[{t:'పూలు రాలిపోతున్నాయి, నేల ఎండిపోతోంది, ఏమి చేయాలి',c:.9},{t:'అవును',c:.9}]},
- {l:'te',q:[{t:'నా మిరప ఆకులు కిందికి ముడుచుకుంటున్నాయి, ఆకులు ఎర్రగా మారుతున్నాయి',c:.92},{t:'అవును',c:.9},{t:'అవును',c:.9}]},
- {l:'te',q:[{t:'కాయలపై నల్లటి మచ్చలు ఉన్నాయి, వర్షం పడింది',c:.92},{t:'అవును',c:.9},{t:'అవును',c:.9}]},
- {l:'te',q:[{t:'కాయలలో రంధ్రాలు ఉన్నాయి, లోపల గొంగళి పురుగు ఉంది',c:.92},{t:'అవును',c:.9},{t:'అవును',c:.9}]},
- {l:'te',q:[{t:'మిరపకు ఏ మందు ఎంత మోతాదులో చల్లాలి',c:.9},{t:'అవును',c:.9}]},
- {l:'hi',q:[{t:'मेरी मिर्च के पत्ते ऊपर की ओर मुड़ रहे हैं और पत्तियों के नीचे छोटे सफेद कीड़े हैं',c:.92},{t:'हाँ',c:.9},{t:'हाँ',c:.9}]},
- {l:'te',q:[{t:'టమోటా ఆకులు ముడుచుకుంటున్నాయి, ఏమి చేయాలి',c:.9}]}];
-const drawDiag=()=>{loadVoices();const SR=!!(window.SpeechRecognition||window.webkitSpeechRecognition);$('diag').textContent=(SR?'recognition ok':'recognition missing')+' · voices te '+voiceCount('te')+', hi '+voiceCount('hi')+', en '+voiceCount('en')+(LLM_ENDPOINT?' · llm on':'')+(S.lastEntry?' · last '+S.lastEntry+' ['+S.lastTags.join(',')+']':'')+' · sessions '+readSessions().length};
-$('devlink').onclick=e=>{e.preventDefault();const p=$('devp');const open=p.style.display!='flex';p.style.display=open?'flex':'none';$('devlink').setAttribute('aria-expanded',open?'true':'false');drawDiag()};
-$('devcopy').onclick=()=>copyResult();$('devsave').onclick=()=>downloadResults();
-$('devp').onclick=e=>{const btn=e.target.closest?e.target.closest('button[data-i]'):e.target;const i=btn&&btn.dataset?btn.dataset.i:null;if(i==null)return;stopAll();const f=FAKES[i];$('langs').querySelector('[data-l="'+f.l+'"]').click();
- S.fake=f.q.slice();S.fakeMode=true;S.greeted=true;$('log').innerHTML='';$('tags').innerHTML='';const st=$('symptoms-strip');if(st)st.classList.remove('show');session()};
-fetch('kb.json').then(r=>r.json()).then(j=>{KB=j;applyLocaleUI();stat(0);add('app',STR.te.greet)}).catch(()=>{add('sys','Could not load kb.json. Serve this folder over http(s), e.g. GitHub Pages or: python3 -m http.server')});
+async function previewVoiceIntro(){
+ const my=S.cur=++S.tok;
+ S.rl=S.lang;
+ S.rate=1;
+ const intro=getVoiceIntroSentence(S.lang,S.voiceGender);
+ const el=$('voice-preview');
+ if(el){
+  el.textContent=intro;
+  el.classList.add('show');
+ }
+ stat(3);
+ try{
+  const serverPlayed=await speakViaServer(intro);
+  chk();
+  if(!serverPlayed){
+   await voicesReady();
+   const v=voiceFor(S.rl);
+   if(v){
+    await new Promise(r=>{
+     const u=new SpeechSynthesisUtterance(intro);
+     u.lang=LANGS[S.rl].bcp;
+     u.voice=v;
+     u.rate=1;
+     u.pitch=getFallbackPitch(S.voiceGender);
+     let d=0;const f=()=>{if(!d){d=1;r()}};
+     u.onend=f;u.onerror=f;
+     setTimeout(f,Math.max(2500,intro.length*160));
+     speechSynthesis.speak(u);
+    });
+   }
+  }
+ }catch(e){
+  if(e!=='abort')console.error(e);
+ }
+ if(S.cur===my)stat(0);
+}
+
+$('voice-gender').onclick=e=>{
+ const btn=e.target.closest?e.target.closest('button[data-g]'):e.target;
+ const g=btn&&btn.dataset?btn.dataset.g:null;
+ if(!g)return;
+ stopAll();
+ S.voiceGender=writeVoiceGender(localStorage,g);
+ updateVoiceGenderUI();
+ previewVoiceIntro();
+};
+
+/* Camera capture & Gemini Vision plant analysis */
+function stopCameraStream(){
+ if(S.camStream){
+  S.camStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});
+  S.camStream=null;
+ }
+ const v=$('camera-video');
+ if(v)v.srcObject=null;
+}
+
+function setCameraMsg(text,isError=false){
+ const m=$('camera-msg');
+ if(!m)return;
+ m.textContent=text||'';
+ m.classList.toggle('is-error',!!isError);
+}
+
+function setCameraProcessing(busy){
+ S.camBusy=busy;
+ const ov=$('camera-processing');
+ if(ov)ov.classList.toggle('show',busy);
+ $('btn-cam-snap').disabled=busy||!S.camStream;
+ $('btn-cam-upload').disabled=busy;
+ $('btn-cam-close').disabled=busy;
+}
+
+function closeCameraDialog(){
+ stopCameraStream();
+ const dlg=$('camera-dialog');
+ if(dlg&&dlg.open)dlg.close();
+ setCameraProcessing(false);
+}
+
+async function openCameraDialog(){
+ stopAll();
+ const dlg=$('camera-dialog');
+ const video=$('camera-video');
+ const preview=$('camera-preview');
+ const ph=$('camera-placeholder');
+ preview.style.display='none';
+ preview.src='';
+ video.style.display='none';
+ ph.style.display='flex';
+ setCameraMsg('');
+ $('btn-cam-snap').disabled=true;
+ if(dlg&&!dlg.open)dlg.showModal();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  setCameraMsg(U('cameraUnavailable'),false);
+  return;
+ }
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},
+   audio:false
+  });
+  if(!dlg.open){
+   stream.getTracks().forEach(t=>t.stop());
+   return;
+  }
+  S.camStream=stream;
+  video.srcObject=stream;
+  await video.play().catch(()=>{});
+  ph.style.display='none';
+  video.style.display='block';
+  $('btn-cam-snap').disabled=false;
+ }catch(err){
+  setCameraMsg(U('cameraUnavailable'),false);
+ }
+}
+
+function resizeSourceToJpeg(source,w,h,maxDim=1024){
+ const scale=Math.min(1,maxDim/Math.max(w||1,h||1));
+ const cw=Math.max(1,Math.round(w*scale));
+ const ch=Math.max(1,Math.round(h*scale));
+ const canvas=document.createElement('canvas');
+ canvas.width=cw;
+ canvas.height=ch;
+ const ctx=canvas.getContext('2d');
+ ctx.drawImage(source,0,0,cw,ch);
+ const dataUrl=canvas.toDataURL('image/jpeg',0.85);
+ const base64=dataUrl.split(',')[1]||'';
+ return {dataUrl,base64,mimeType:'image/jpeg'};
+}
+
+async function fileToScaledJpeg(file){
+ const objectUrl=URL.createObjectURL(file);
+ try{
+  const img=await new Promise((resolve,reject)=>{
+   const el=new Image();
+   el.onload=()=>resolve(el);
+   el.onerror=()=>reject(new Error('Could not read selected image.'));
+   el.src=objectUrl;
+  });
+  return resizeSourceToJpeg(img,img.naturalWidth,img.naturalHeight,1024);
+ }finally{
+  URL.revokeObjectURL(objectUrl);
+ }
+}
+
+async function analyzePlantPhoto({dataUrl,base64,mimeType}){
+ if(!KB)return;
+ const video=$('camera-video');
+ const preview=$('camera-preview');
+ const ph=$('camera-placeholder');
+ stopCameraStream();
+ video.style.display='none';
+ ph.style.display='none';
+ preview.src=dataUrl;
+ preview.style.display='block';
+ setCameraMsg('');
+ setCameraProcessing(true);
+
+ try{
+  const res=await fetch('/api/analyze-plant',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({imageBase64:base64,mimeType,lang:S.lang})
+  });
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok){
+   setCameraProcessing(false);
+   setCameraMsg(data.error||'Could not analyze the photo right now. Please try again.',true);
+   return;
+  }
+
+  closeCameraDialog();
+  const my=S.cur=++S.tok;
+  S.rl=S.lang;
+  S.rate=1;
+  S.sessionT0=Date.now();
+  S.lastTranscript=U('cameraLogged');
+  setBadge(false);
+  hideConfirm();
+  add('you',U('cameraLogged'));
+
+  const tagsSet=new Set(Array.isArray(data.tags)?data.tags:[]);
+  const x={text:U('cameraLogged'),tags:tagsSet,hits:{},crop:data.status!=='other_crop',otherCrop:data.status==='other_crop'};
+  showTags(x);
+
+  let spokenText='';
+  if(data.status==='other_crop'){
+   hideAdviceCard();
+   S.lastEntry='unknown';
+   S.lastTags=[];
+   const detail=data.visualObservations?T('cropOnly')+' '+data.visualObservations:T('cropOnly');
+   setBadge(true,detail);
+   spokenText=detail;
+  }else if(data.status==='healthy'){
+   S.lastEntry='healthy';
+   S.lastTags=[];
+   showHealthyCard(dataUrl,data.visualObservations);
+   const u=UI[S.rl]||UI.en;
+   spokenText=[u.healthyTitle+'.',data.visualObservations,u.healthyDo,u.healthyAvoid].filter(Boolean).join(' ');
+  }else if(data.status==='matched'){
+   const entry=KB.entries.find(e=>e.id===data.entryId);
+   if(entry){
+    const L=entry[S.rl];
+    const sure=Boolean(data.sure);
+    S.lastEntry=entry.id;
+    S.lastTags=[...tagsSet];
+    showAdviceCard(entry,sure,{photoDataUrl:dataUrl,observation:data.visualObservations,tags:[...tagsSet]});
+    spokenText=[T(sure?'sure':'unsure',{p:L.n}),data.visualObservations,T('act'),L.a,T('av'),L.v,T('chk',{n:entry.rc})].filter(Boolean).join(' ');
+   }else{
+    hideAdviceCard();
+    S.lastEntry='unknown';
+    S.lastTags=[];
+    setBadge(true,T('unk'));
+    spokenText=T('unk');
+   }
+  }else{
+   hideAdviceCard();
+   S.lastEntry='unknown';
+   S.lastTags=[...tagsSet];
+   const detail=data.visualObservations?T('unk')+' '+data.visualObservations:T('unk');
+   setBadge(true,detail);
+   spokenText=detail;
+  }
+
+  recordSession();
+  S.last=spokenText;
+  const target=$('advice-card').classList.contains('show')?$('advice-card'):$('badge');
+  if(target)target.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(spokenText){
+   try{
+    await say(spokenText);
+   }catch(e){
+    if(e!=='abort')console.error(e);
+   }
+  }
+  if(S.cur===my)stat(0);
+ }catch(err){
+  setCameraProcessing(false);
+  setCameraMsg('Network error while analyzing photo. Please try again.',true);
+ }
+}
+
+$('btn-camera').onclick=()=>openCameraDialog();
+$('btn-cam-close').onclick=()=>closeCameraDialog();
+$('camera-dialog').addEventListener('cancel',e=>{
+ if(S.camBusy){e.preventDefault();return;}
+ stopCameraStream();
+});
+$('btn-cam-snap').onclick=()=>{
+ const v=$('camera-video');
+ if(!S.camStream||!v.videoWidth||!v.videoHeight||S.camBusy)return;
+ const shot=resizeSourceToJpeg(v,v.videoWidth,v.videoHeight,1024);
+ analyzePlantPhoto(shot);
+};
+$('btn-cam-upload').onclick=()=>{
+ if(S.camBusy)return;
+ const inp=$('camera-file-input');
+ inp.value='';
+ inp.click();
+};
+$('camera-file-input').onchange=async e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+ try{
+  const shot=await fileToScaledJpeg(file);
+  analyzePlantPhoto(shot);
+ }catch(err){
+  setCameraMsg('Could not read that image file. Please choose a JPEG or PNG photo.',true);
+ }
+};
+
+updateHistoryToggle();
+updateVoiceGenderUI();
+fetch('kb.json').then(r=>r.json()).then(j=>{KB=j;applyLocaleUI();stat(0);restoreHistoryOrGreet()}).catch(()=>{add('sys','Could not load kb.json. Serve this folder over http(s), e.g. GitHub Pages or: python3 -m http.server',false)});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

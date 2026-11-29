@@ -1,6 +1,6 @@
 {
   "name": "Krishi Voice – Chilli Advisor",
   "description": "Voice-first chilli crop advisory in Telugu, Hindi, and English. Safe, offline-ready guidance for small farmers.",
-  "requestFramePermissions": ["microphone"],
+  "requestFramePermissions": ["microphone", "camera"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

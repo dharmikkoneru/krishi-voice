@@ -12,8 +12,8 @@
  * Bump CACHE_VERSION on every release to retire the previous cache.
  */
 
-const CACHE_VERSION = 'krishi-voice-v1';
-const SHELL = ['./', './index.html', './kb.json'];
+const CACHE_VERSION = 'krishi-voice-v3';
+const SHELL = ['./', './index.html', './kb.json', './src/history.mjs', './src/voice.mjs'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -63,7 +63,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   // Cross-origin (the optional LLM proxy) and the worker itself are never cached.
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/sw.js')) return;
+  if (url.pathname.endsWith('/sw.js') || url.pathname.startsWith('/api/')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(
@@ -72,7 +72,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.endsWith('/kb.json')) {
+  if (
+    url.pathname.endsWith('/kb.json') ||
+    url.pathname.endsWith('/src/history.mjs') ||
+    url.pathname.endsWith('/src/voice.mjs')
+  ) {
     event.respondWith(networkFirst(request));
   }
 });
