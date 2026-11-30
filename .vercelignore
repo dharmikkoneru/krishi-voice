@@ -3,3 +3,5 @@ demo/
 .freebuff-tmp/
 node_modules/
 proxy/.wrangler/
+.env
+.env.*

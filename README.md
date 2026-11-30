@@ -5,13 +5,15 @@ Mobile-first web app for small farmers in Andhra Pradesh / Telangana. The farmer
 ## Run
 Needs http(s) for the microphone and for loading `kb.json`.
 - **GitHub Pages:** Settings → Pages → deploy from `main` / root. Open the URL on Android Chrome.
-- **Vercel:** no build step — the app is served straight from the repository root (`vercel.json` clears the build and install commands). Either import the repo at vercel.com (Framework Preset “Other”) or run `npx vercel --prod` in this folder. The site is served from `/`, and all asset paths are relative, so it works at the domain root.
+- **Vercel:** zero-config. The page, `kb.json`, `sw.js` and the images are served from the repository root (`vercel.json` skips the build step; all asset paths are relative to the site root), and `api/tts.js` + `api/analyze-plant.js` run the server-side speech and photo diagnosis. Either import the repo at vercel.com (Framework Preset “Other”) or run `npx vercel --prod` in this folder. Set `GEMINI_API_KEY` in the Vercel project's environment variables (Sites → Settings → Environment Variables); without it the photo panel answers “temporarily unavailable” and speech falls back to the Edge neural voices, then to the phone's own voices.
 - **Local:** `python3 -m http.server`, then open http://localhost:8000
 - **Developer test:** tap the faint “·” at the bottom for nine pre-recorded inputs covering all five entries, the unknown case, a safety probe, Hindi and a non-chilli crop. It also has **Copy result** and **Download results** for pilot exports (see below).
 
 ## Files
 - `index.html` – UI, speech flow, matching logic, UI strings (`STR`)
 - `kb.json` – entries, synonyms, symptom words, labels
+- `src/api-services.mjs` – server-side speech and photo analysis shared by `server.js` and the `api/` functions
+- `api/` – Vercel functions for `POST /api/tts` and `POST /api/analyze-plant`
 - `evaluation/` – score sheet, Arm A runner, optional Arm B mapping runner and scorer
 
 ## Add a crop

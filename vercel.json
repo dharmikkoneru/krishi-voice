@@ -1,7 +1,6 @@
 {
   "$schema": "openapi.vercel.sh/vercel.json",
   "buildCommand": null,
-  "installCommand": null,
   "cleanUrls": false,
   "headers": [
     {
