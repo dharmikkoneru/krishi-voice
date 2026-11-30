@@ -1,0 +1,17 @@
+.git
+.github
+node_modules
+npm-debug.log*
+
+# Secrets stay out of the image; the app starts without them.
+.env
+.env.*
+!.env.example
+
+.vercel
+.freebuff-tmp
+
+# Docker files are only needed on the host.
+Dockerfile
+docker-compose.yml
+.dockerignore
