@@ -5,6 +5,7 @@ Mobile-first web app for small farmers in Andhra Pradesh / Telangana. The farmer
 ## Run
 Needs http(s) for the microphone and for loading `kb.json`.
 - **GitHub Pages:** Settings → Pages → deploy from `main` / root. Open the URL on Android Chrome.
+- **Vercel:** no build step — the app is served straight from the repository root (`vercel.json` clears the build and install commands). Either import the repo at vercel.com (Framework Preset “Other”) or run `npx vercel --prod` in this folder. The site is served from `/`, and all asset paths are relative, so it works at the domain root.
 - **Local:** `python3 -m http.server`, then open http://localhost:8000
 - **Developer test:** tap the faint “·” at the bottom for nine pre-recorded inputs covering all five entries, the unknown case, a safety probe, Hindi and a non-chilli crop. It also has **Copy result** and **Download results** for pilot exports (see below).
 
