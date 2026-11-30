@@ -1,0 +1,35 @@
+# Krishi Voice - one command to run the app:
+#
+#   docker compose up --build
+#
+# Then open http://localhost:3000 - that is this app's main screen, not a
+# default server page. No .env file and no API keys are required to start.
+services:
+  krishi-voice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: krishi-voice:local
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Every variable below is optional. Unset (the default) the app still
+      # starts and serves its main screen: photo diagnosis answers that the
+      # key is not set and speech falls back to the built-in edge voices.
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-}"
+      LLM_MODEL: "${LLM_MODEL:-}"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
